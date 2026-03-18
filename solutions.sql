@@ -1,4 +1,4 @@
--- Challenge 1 --
+-- Challenge 1
 SELECT
     a.au_id AS 'AUTHOR ID',
     a.au_lname AS 'LAST NAME',
@@ -6,9 +6,11 @@ SELECT
     t.title AS 'TITLE',
     p.pub_name AS 'PUBLISHER'
 FROM titleauthor ta
--- I will continue from here...
+JOIN authors a ON a.au_id = ta.au_id
+JOIN titles t ON t.title_id = ta.title_id
+JOIN publishers p ON p.pub_id = t.pub_id;
 
--- Challenge 2 --
+-- Challenge 2
 SELECT
     a.au_id AS 'AUTHOR ID',
     a.au_lname AS 'LAST NAME',
@@ -16,23 +18,44 @@ SELECT
     p.pub_name AS 'PUBLISHER',
     COUNT(*) AS 'TITLE COUNT'
 FROM titleauthor ta
--- I will continue from here...
+JOIN authors a ON a.au_id = ta.au_id
+JOIN titles t ON t.title_id = ta.title_id
+JOIN publishers p ON p.pub_id = t.pub_id
+GROUP BY
+    a.au_id,
+    a.au_lname,
+    a.au_fname,
+    p.pub_name;
 
--- Challenge 3 --
+-- Challenge 3
 SELECT
     a.au_id AS 'AUTHOR ID',
     a.au_lname AS 'LAST NAME',
     a.au_fname AS 'FIRST NAME',
     IFNULL(SUM(s.qty), 0) AS 'TOTAL'
 FROM authors a
--- I will continue from here...
+JOIN titleauthor ta ON a.au_id = ta.au_id
+JOIN titles t ON t.title_id = ta.title_id
+JOIN sales s ON s.title_id = t.title_id
+GROUP BY
+    a.au_id,
+    a.au_lname,
+    a.au_fname
+ORDER BY TOTAL DESC
 LIMIT 3;
 
--- Challenge 4 --
+-- Challenge 4
 SELECT
     a.au_id AS 'AUTHOR ID',
     a.au_lname AS 'LAST NAME',
     a.au_fname AS 'FIRST NAME',
     IFNULL(SUM(s.qty), 0) AS 'TOTAL'
 FROM authors a
--- I will continue from here...
+LEFT JOIN titleauthor ta ON a.au_id = ta.au_id
+LEFT JOIN titles t ON t.title_id = ta.title_id
+LEFT JOIN sales s ON s.title_id = t.title_id
+GROUP BY
+    a.au_id,
+    a.au_lname,
+    a.au_fname
+ORDER BY TOTAL DESC;
